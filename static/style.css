@@ -1,0 +1,133 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #0f172a;
+    color: white;
+    padding: 28px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header a {
+    color: #93c5fd;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 24px;
+}
+
+.overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.overview h2 {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    min-width: 180px;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button.danger {
+    background: #dc2626;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+td button {
+    margin: 3px;
+}
+
+.status-up {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.status-down {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.status-unknown {
+    color: #64748b;
+}
+
+li {
+    padding: 10px 0;
+}
+
+pre {
+    white-space: pre-wrap;
+    line-height: 1.5;
+    font-family: inherit;
+}
+
+@media (max-width: 650px) {
+    .overview {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 12px;
+    }
+}

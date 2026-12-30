@@ -1,3 +1,9 @@
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
+from app.dashboard import router as dashboard_router
+
 import asyncio
 
 from contextlib import asynccontextmanager
@@ -40,3 +46,19 @@ app.include_router(incidents_router)
 @app.get("/health")
 def health_check():
     return {"status": "healthy"}
+
+
+app.include_router(dashboard_router)
+
+STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+
+app.mount(
+    "/static",
+    StaticFiles(directory=STATIC_DIR),
+    name="static"
+)
+
+
+@app.get("/", include_in_schema=False)
+def dashboard():
+    return FileResponse(STATIC_DIR / "index.html")

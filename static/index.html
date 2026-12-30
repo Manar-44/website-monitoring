@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Website Monitoring</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1>Website Monitoring</h1>
+    <p>Availability, performance and incident tracking</p>
+    <a href="/docs">API Documentation</a>
+</header>
+
+<main>
+
+    <section class="overview">
+        <div class="card">
+            <p>Monitored websites</p>
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Operational</p>
+            <h2 id="up">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Down</p>
+            <h2 id="down">0</h2>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Add Website</h2>
+
+        <form id="website-form">
+            <input id="name" placeholder="Website name" required>
+            <input id="url" type="url" placeholder="https://example.com" required>
+            <button type="submit">Add Website</button>
+        </form>
+
+        <p id="message" role="status"></p>
+    </section>
+
+    <section class="card">
+        <h2>Monitored Websites</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Website</th>
+                        <th>URL</th>
+                        <th>Status</th>
+                        <th>Uptime</th>
+                        <th>Response time</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="website-list"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Incident History</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Website</th>
+                        <th>Started</th>
+                        <th>Status</th>
+                        <th>Duration</th>
+                        <th>Reason</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="incident-list"></tbody>
+            </table>
+        </div>
+
+        <pre id="explanation" aria-live="polite"></pre>
+    </section>
+
+    <section class="card">
+        <h2>Notifications</h2>
+        <button id="enable-alerts">Enable browser alerts</button>
+        <ul id="notifications"></ul>
+    </section>
+
+    <section class="card" id="simulator" hidden>
+        <h2>Incident Simulator</h2>
+        <p>Test outage and recovery using a simulated website.</p>
+
+        <button id="simulate-down">Simulate Outage</button>
+        <button id="simulate-up">Simulate Recovery</button>
+    </section>
+
+</main>
+
+</body>
+</html>
